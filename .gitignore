@@ -1,0 +1,7 @@
+node_modules/
+build/
+localdb/
+.env
+.env.*
+!.env.example
+*.log

@@ -1,0 +1,10 @@
+node_modules
+build
+localdb
+test
+tools
+.env
+.env.*
+!.env.example
+*.log
+docs

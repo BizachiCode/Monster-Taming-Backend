@@ -1,0 +1,11 @@
+{
+  "banners": [],
+  "pullCounts": [
+    1,
+    10
+  ],
+  "announce": {
+    "minRarity": "Rare",
+    "shiny": true
+  }
+}

@@ -1,0 +1,2034 @@
+{
+  "version": 1,
+  "startMapId": "world",
+  "config": {
+    "tamer": {
+      "maxLevel": 50,
+      "initialExp": 100,
+      "finalExp": 50000,
+      "calculationMethod": "Exponential",
+      "expPerLevel": []
+    },
+    "inventory": {
+      "initialSlots": 20,
+      "maxSlots": 60
+    },
+    "warehouse": {
+      "initialSlots": 30
+    },
+    "pets": {
+      "maxPartySlots": 6,
+      "maxStorageSlots": 200,
+      "followingDistance": 2.5,
+      "maxTamerDistance": 30,
+      "natures": [
+        {
+          "id": "hardy",
+          "name": "Hardy",
+          "up": null,
+          "down": null
+        },
+        {
+          "id": "brave",
+          "name": "Brave",
+          "up": "damage",
+          "down": "moveSpeed"
+        },
+        {
+          "id": "adamant",
+          "name": "Adamant",
+          "up": "damage",
+          "down": "defense"
+        },
+        {
+          "id": "bold",
+          "name": "Bold",
+          "up": "defense",
+          "down": "damage"
+        },
+        {
+          "id": "careful",
+          "name": "Careful",
+          "up": "defense",
+          "down": "moveSpeed"
+        },
+        {
+          "id": "hasty",
+          "name": "Hasty",
+          "up": "moveSpeed",
+          "down": "defense"
+        },
+        {
+          "id": "jolly",
+          "name": "Jolly",
+          "up": "moveSpeed",
+          "down": "damage"
+        },
+        {
+          "id": "sturdy",
+          "name": "Sturdy",
+          "up": "maxHp",
+          "down": "moveSpeed"
+        },
+        {
+          "id": "gentle",
+          "name": "Gentle",
+          "up": "maxHp",
+          "down": "damage"
+        }
+      ]
+    },
+    "movement": {
+      "walkSpeed": 3,
+      "runSpeed": 6,
+      "dashSpeed": 9,
+      "dashDuration": 0.5,
+      "dashCooldown": 1,
+      "glideSpeed": 8,
+      "climbSpeed": 3,
+      "speedTolerance": 1.2,
+      "maxBurstSeconds": 0.6,
+      "maxVerticalSpeed": 25
+    },
+    "combat": {
+      "elementStrongMultiplier": 1.5,
+      "elementWeakMultiplier": 0.5,
+      "defenseConstant": 100,
+      "minDamage": 1,
+      "globalCooldown": 0.25,
+      "rangeTolerance": 1.5,
+      "corpseSeconds": 3,
+      "tamerExpShare": 0.5,
+      "defaultBasicAttack": "bite",
+      "maxSkillSlots": 10,
+      "engageGiveUpDistance": 25
+    },
+    "capture": {
+      "rarityRates": {
+        "Common": 1,
+        "Uncommon": 0.75,
+        "Rare": 0.45,
+        "Epic": 0.2,
+        "Legendary": 0.05
+      },
+      "levelPenaltyPerLevel": 0.01,
+      "minChance": 0.01,
+      "maxChance": 0.95,
+      "maxDistance": 12,
+      "downedChance": 0.3,
+      "downedSeconds": 12,
+      "downedOnly": true,
+      "downedCaptureHp": 0.5,
+      "downedReserved": true
+    },
+    "aoi": {
+      "cellSize": 32,
+      "viewCells": 1
+    },
+    "chat": {
+      "maxLength": 140,
+      "minIntervalSeconds": 1
+    },
+    "economy": {
+      "sellRate": 0.5,
+      "maxGold": 999999999,
+      "goldVariance": 0.2
+    },
+    "trade": {
+      "maxDistance": 10,
+      "maxItemStacks": 8,
+      "maxPets": 3,
+      "requestSeconds": 30
+    },
+    "features": {
+      "capture": true,
+      "evolution": true,
+      "petRelease": true,
+      "itemDrop": true,
+      "shops": true,
+      "quests": true,
+      "chat": true,
+      "whispers": true,
+      "trade": true,
+      "groups": true,
+      "duels": true,
+      "friends": true,
+      "manualPetControl": true,
+      "heldItems": true
+    },
+    "achievements": [
+      {
+        "id": "first_catch",
+        "name": "First Catch",
+        "description": "Capture a wild pet.",
+        "stat": "captures",
+        "target": 1,
+        "gold": 50,
+        "items": [
+          {
+            "itemId": "captureball",
+            "quantity": 5
+          }
+        ]
+      },
+      {
+        "id": "collector_10",
+        "name": "Collector",
+        "description": "Catch 10 different species.",
+        "stat": "dexCaught",
+        "target": 10,
+        "gold": 500,
+        "items": []
+      },
+      {
+        "id": "hunter_50",
+        "name": "Hunter",
+        "description": "Defeat 50 wild pets.",
+        "stat": "defeats",
+        "target": 50,
+        "gold": 300,
+        "items": [
+          {
+            "itemId": "potion",
+            "quantity": 5
+          }
+        ]
+      },
+      {
+        "id": "level_10",
+        "name": "Rising Tamer",
+        "description": "Reach tamer level 10.",
+        "stat": "level",
+        "target": 10,
+        "gold": 1000,
+        "items": []
+      },
+      {
+        "id": "duelist",
+        "name": "Duelist",
+        "description": "Win 5 duels.",
+        "stat": "duelWins",
+        "target": 5,
+        "gold": 400,
+        "items": []
+      }
+    ],
+    "daily": {
+      "resetHourUtc": 0,
+      "breakStreakOnMiss": true,
+      "rewards": [
+        {
+          "gold": 50,
+          "items": []
+        },
+        {
+          "gold": 0,
+          "items": [
+            {
+              "itemId": "potion",
+              "quantity": 3
+            }
+          ]
+        },
+        {
+          "gold": 100,
+          "items": []
+        },
+        {
+          "gold": 0,
+          "items": [
+            {
+              "itemId": "captureball",
+              "quantity": 5
+            }
+          ]
+        },
+        {
+          "gold": 150,
+          "items": []
+        },
+        {
+          "gold": 0,
+          "items": [
+            {
+              "itemId": "ether",
+              "quantity": 2
+            }
+          ]
+        },
+        {
+          "gold": 500,
+          "items": [
+            {
+              "itemId": "captureball",
+              "quantity": 10
+            }
+          ]
+        }
+      ]
+    },
+    "emotes": [
+      "wave",
+      "cheer",
+      "dance",
+      "sit",
+      "bow",
+      "laugh",
+      "pickup",
+      "interact",
+      "brake"
+    ]
+  },
+  "elements": [
+    {
+      "id": "fire",
+      "name": "Fire",
+      "strengths": [
+        "grass"
+      ],
+      "weaknesses": [
+        "water"
+      ]
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "strengths": [
+        "fire"
+      ],
+      "weaknesses": [
+        "grass"
+      ]
+    },
+    {
+      "id": "grass",
+      "name": "Grass",
+      "strengths": [
+        "water"
+      ],
+      "weaknesses": [
+        "fire"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "ember",
+      "name": "Ember",
+      "elementId": "fire",
+      "cooldown": 1.2,
+      "mpCost": 5,
+      "castTime": 0,
+      "baseDamage": 12,
+      "percentPetDamage": 1,
+      "distance": 12,
+      "speed": 18,
+      "radius": 0.6,
+      "timeStopped": 0.2
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "elementId": "water",
+      "cooldown": 1.2,
+      "mpCost": 5,
+      "castTime": 0,
+      "baseDamage": 12,
+      "percentPetDamage": 1,
+      "distance": 12,
+      "speed": 14,
+      "radius": 0.7,
+      "timeStopped": 0.2
+    },
+    {
+      "id": "leaf",
+      "name": "Razor Leaf",
+      "elementId": "grass",
+      "cooldown": 1.2,
+      "mpCost": 5,
+      "castTime": 0,
+      "baseDamage": 12,
+      "percentPetDamage": 1,
+      "distance": 12,
+      "speed": 16,
+      "radius": 0.6,
+      "timeStopped": 0.2
+    },
+    {
+      "id": "tackle",
+      "name": "Tackle",
+      "elementId": null,
+      "cooldown": 0.8,
+      "mpCost": 0,
+      "castTime": 0,
+      "baseDamage": 8,
+      "percentPetDamage": 0.8,
+      "distance": 2.5,
+      "speed": 0,
+      "radius": 1,
+      "timeStopped": 0
+    },
+    {
+      "id": "poison_sting",
+      "name": "Poison Sting",
+      "elementId": "grass",
+      "cooldown": 4,
+      "mpCost": 6,
+      "castTime": 0,
+      "baseDamage": 6,
+      "percentPetDamage": 0.6,
+      "distance": 10,
+      "speed": 16,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "kind": "damage",
+      "aoeRadius": 0,
+      "effects": [
+        {
+          "type": "poison",
+          "chance": 1,
+          "duration": 4,
+          "magnitude": 0.25,
+          "target": "target"
+        }
+      ]
+    },
+    {
+      "id": "stun_spore",
+      "name": "Stun Spore",
+      "elementId": "grass",
+      "cooldown": 10,
+      "mpCost": 10,
+      "castTime": 0,
+      "baseDamage": 4,
+      "percentPetDamage": 0.3,
+      "distance": 8,
+      "speed": 12,
+      "radius": 1,
+      "timeStopped": 0,
+      "kind": "damage",
+      "aoeRadius": 0,
+      "effects": [
+        {
+          "type": "stun",
+          "chance": 1,
+          "duration": 1.5,
+          "magnitude": 0,
+          "target": "target"
+        }
+      ]
+    },
+    {
+      "id": "flame_burst",
+      "name": "Flame Burst",
+      "elementId": "fire",
+      "cooldown": 6,
+      "mpCost": 12,
+      "castTime": 0,
+      "baseDamage": 10,
+      "percentPetDamage": 0.8,
+      "distance": 12,
+      "speed": 14,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "kind": "damage",
+      "aoeRadius": 3,
+      "effects": [
+        {
+          "type": "burn",
+          "chance": 0.5,
+          "duration": 4,
+          "magnitude": 0.2,
+          "target": "target"
+        }
+      ]
+    },
+    {
+      "id": "quake",
+      "name": "Quake",
+      "elementId": null,
+      "cooldown": 8,
+      "mpCost": 14,
+      "castTime": 0,
+      "baseDamage": 10,
+      "percentPetDamage": 0.9,
+      "distance": 6,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "kind": "damage",
+      "aoeRadius": 4,
+      "effects": [
+        {
+          "type": "slow",
+          "chance": 1,
+          "duration": 3,
+          "magnitude": 0.4,
+          "target": "target"
+        },
+        {
+          "type": "knockback",
+          "chance": 1,
+          "duration": 0,
+          "magnitude": 2,
+          "target": "target"
+        }
+      ]
+    },
+    {
+      "id": "heal_pulse",
+      "name": "Heal Pulse",
+      "elementId": "water",
+      "cooldown": 8,
+      "mpCost": 10,
+      "castTime": 0,
+      "baseDamage": 20,
+      "percentPetDamage": 0.5,
+      "distance": 10,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "kind": "heal",
+      "aoeRadius": 0,
+      "effects": [
+        {
+          "type": "regen",
+          "chance": 1,
+          "duration": 4,
+          "magnitude": 0.03,
+          "target": "target"
+        }
+      ]
+    },
+    {
+      "id": "iron_guard",
+      "name": "Iron Guard",
+      "elementId": null,
+      "cooldown": 15,
+      "mpCost": 8,
+      "castTime": 0,
+      "baseDamage": 0,
+      "percentPetDamage": 0,
+      "distance": 0,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "kind": "buff",
+      "aoeRadius": 0,
+      "effects": [
+        {
+          "type": "defenseUp",
+          "chance": 1,
+          "duration": 8,
+          "magnitude": 0.5,
+          "target": "self"
+        },
+        {
+          "type": "shield",
+          "chance": 1,
+          "duration": 8,
+          "magnitude": 0.2,
+          "target": "self"
+        }
+      ]
+    },
+    {
+      "id": "war_cry",
+      "name": "War Cry",
+      "elementId": null,
+      "cooldown": 20,
+      "mpCost": 10,
+      "castTime": 0,
+      "baseDamage": 0,
+      "percentPetDamage": 0,
+      "distance": 10,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "kind": "buff",
+      "aoeRadius": 8,
+      "effects": [
+        {
+          "type": "attackUp",
+          "chance": 1,
+          "duration": 8,
+          "magnitude": 0.3,
+          "target": "target"
+        },
+        {
+          "type": "speedUp",
+          "chance": 1,
+          "duration": 8,
+          "magnitude": 0.2,
+          "target": "target"
+        }
+      ]
+    },
+    {
+      "id": "bite",
+      "name": "Bite",
+      "elementId": null,
+      "category": "basic",
+      "kind": "damage",
+      "delivery": "target",
+      "cooldown": 1.0,
+      "mpCost": 0,
+      "castTime": 0,
+      "baseDamage": 6,
+      "percentPetDamage": 0.6,
+      "distance": 2.2,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "aoeRadius": 0,
+      "areaCenter": "target",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 1,
+      "hitInterval": 0.15,
+      "effects": []
+    },
+    {
+      "id": "spit",
+      "name": "Spit",
+      "elementId": null,
+      "category": "basic",
+      "kind": "damage",
+      "delivery": "projectile",
+      "cooldown": 1.2,
+      "mpCost": 0,
+      "castTime": 0,
+      "baseDamage": 5,
+      "percentPetDamage": 0.5,
+      "distance": 9,
+      "speed": 16,
+      "radius": 0.5,
+      "timeStopped": 0,
+      "aoeRadius": 0,
+      "areaCenter": "target",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 1,
+      "hitInterval": 0.15,
+      "effects": []
+    },
+    {
+      "id": "fury_swipes",
+      "name": "Fury Swipes",
+      "elementId": null,
+      "category": "skill",
+      "kind": "damage",
+      "delivery": "target",
+      "cooldown": 5,
+      "mpCost": 8,
+      "castTime": 0,
+      "baseDamage": 4,
+      "percentPetDamage": 0.35,
+      "distance": 2.5,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "aoeRadius": 0,
+      "areaCenter": "target",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 3,
+      "hitInterval": 0.2,
+      "effects": [
+        {
+          "type": "bleed",
+          "chance": 0.5,
+          "duration": 4,
+          "magnitude": 0.05,
+          "target": "target",
+          "everyHit": true
+        }
+      ]
+    },
+    {
+      "id": "ember_volley",
+      "name": "Ember Volley",
+      "elementId": "fire",
+      "category": "skill",
+      "kind": "damage",
+      "delivery": "projectile",
+      "cooldown": 6,
+      "mpCost": 10,
+      "castTime": 0,
+      "baseDamage": 7,
+      "percentPetDamage": 0.5,
+      "distance": 12,
+      "speed": 16,
+      "radius": 0.5,
+      "timeStopped": 0,
+      "aoeRadius": 0,
+      "areaCenter": "target",
+      "projectiles": 3,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 1,
+      "hitInterval": 0.15,
+      "effects": []
+    },
+    {
+      "id": "flame_nova",
+      "name": "Flame Nova",
+      "elementId": "fire",
+      "category": "skill",
+      "kind": "damage",
+      "delivery": "area",
+      "cooldown": 10,
+      "mpCost": 15,
+      "castTime": 0,
+      "baseDamage": 6,
+      "percentPetDamage": 0.4,
+      "distance": 0,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 1,
+      "aoeRadius": 4,
+      "areaCenter": "caster",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 3,
+      "hitInterval": 0.5,
+      "effects": [
+        {
+          "type": "burn",
+          "chance": 0.3,
+          "duration": 4,
+          "magnitude": 0.15,
+          "target": "target",
+          "everyHit": false
+        }
+      ]
+    },
+    {
+      "id": "water_jet",
+      "name": "Water Jet",
+      "elementId": "water",
+      "category": "skill",
+      "kind": "damage",
+      "delivery": "projectile",
+      "cooldown": 5,
+      "mpCost": 8,
+      "castTime": 0,
+      "baseDamage": 10,
+      "percentPetDamage": 0.7,
+      "distance": 14,
+      "speed": 22,
+      "radius": 0.6,
+      "timeStopped": 0,
+      "aoeRadius": 0,
+      "areaCenter": "target",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 2,
+      "homing": false,
+      "hits": 1,
+      "hitInterval": 0.15,
+      "effects": []
+    },
+    {
+      "id": "rain_burst",
+      "name": "Rain Burst",
+      "elementId": "water",
+      "category": "skill",
+      "kind": "damage",
+      "delivery": "area",
+      "cooldown": 9,
+      "mpCost": 14,
+      "castTime": 0.6,
+      "baseDamage": 9,
+      "percentPetDamage": 0.6,
+      "distance": 10,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "aoeRadius": 3.5,
+      "areaCenter": "target",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 1,
+      "hitInterval": 0.15,
+      "effects": [
+        {
+          "type": "slow",
+          "chance": 1,
+          "duration": 3,
+          "magnitude": 0.3,
+          "target": "target",
+          "everyHit": false
+        }
+      ]
+    },
+    {
+      "id": "lullaby",
+      "name": "Lullaby",
+      "elementId": "grass",
+      "category": "skill",
+      "kind": "debuff",
+      "delivery": "target",
+      "cooldown": 12,
+      "mpCost": 10,
+      "castTime": 0,
+      "baseDamage": 0,
+      "percentPetDamage": 0,
+      "distance": 8,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "aoeRadius": 0,
+      "areaCenter": "target",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 1,
+      "hitInterval": 0.15,
+      "effects": [
+        {
+          "type": "sleep",
+          "chance": 1,
+          "duration": 4,
+          "magnitude": 0,
+          "target": "target",
+          "everyHit": false
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "name": "Focus",
+      "elementId": null,
+      "category": "skill",
+      "kind": "buff",
+      "delivery": "self",
+      "cooldown": 14,
+      "mpCost": 6,
+      "castTime": 0,
+      "baseDamage": 0,
+      "percentPetDamage": 0,
+      "distance": 0,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "aoeRadius": 0,
+      "areaCenter": "target",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 1,
+      "hitInterval": 0.15,
+      "effects": [
+        {
+          "type": "critUp",
+          "chance": 1,
+          "duration": 8,
+          "magnitude": 0.25,
+          "target": "target",
+          "everyHit": false
+        }
+      ]
+    },
+    {
+      "id": "cleansing_rain",
+      "name": "Cleansing Rain",
+      "elementId": "water",
+      "category": "skill",
+      "kind": "heal",
+      "delivery": "area",
+      "cooldown": 16,
+      "mpCost": 16,
+      "castTime": 0,
+      "baseDamage": 8,
+      "percentPetDamage": 0.3,
+      "distance": 0,
+      "speed": 0,
+      "radius": 0.75,
+      "timeStopped": 0,
+      "aoeRadius": 6,
+      "areaCenter": "caster",
+      "projectiles": 1,
+      "spreadAngle": 30,
+      "pierce": 0,
+      "homing": false,
+      "hits": 2,
+      "hitInterval": 1,
+      "effects": [
+        {
+          "type": "cleanse",
+          "chance": 1,
+          "duration": 3,
+          "magnitude": 0,
+          "target": "target",
+          "everyHit": false
+        }
+      ]
+    }
+  ],
+  "statuses": [
+    {
+      "name": "Stun",
+      "stats": {},
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "stun",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "stun",
+      "kind": "debuff"
+    },
+    {
+      "name": "Slow",
+      "stats": {
+        "moveSpeed": -1
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "slow",
+      "kind": "debuff"
+    },
+    {
+      "name": "Poison",
+      "stats": {},
+      "periodic": "damage",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "poison",
+      "kind": "debuff"
+    },
+    {
+      "name": "Burn",
+      "stats": {},
+      "periodic": "damage",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "burn",
+      "kind": "debuff"
+    },
+    {
+      "name": "Attack Up",
+      "stats": {
+        "damage": 1
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "attackUp",
+      "kind": "buff"
+    },
+    {
+      "name": "Attack Down",
+      "stats": {
+        "damage": -1
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "attackDown",
+      "kind": "debuff"
+    },
+    {
+      "name": "Defense Up",
+      "stats": {
+        "defense": 1
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "defenseUp",
+      "kind": "buff"
+    },
+    {
+      "name": "Defense Down",
+      "stats": {
+        "defense": -1
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "defenseDown",
+      "kind": "debuff"
+    },
+    {
+      "name": "Speed Up",
+      "stats": {
+        "moveSpeed": 1
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "speedUp",
+      "kind": "buff"
+    },
+    {
+      "name": "Shield",
+      "stats": {},
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": true,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "shield",
+      "kind": "buff"
+    },
+    {
+      "name": "Regeneration",
+      "stats": {},
+      "periodic": "heal",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "regen",
+      "kind": "buff"
+    },
+    {
+      "name": "Sleep",
+      "stats": {},
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "sleep",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "sleep",
+      "kind": "debuff"
+    },
+    {
+      "name": "Silence",
+      "stats": {},
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "silence",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "silence",
+      "kind": "debuff"
+    },
+    {
+      "name": "Root",
+      "stats": {},
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "root",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "root",
+      "kind": "debuff"
+    },
+    {
+      "name": "Freeze",
+      "stats": {
+        "defense": -0.5
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "stun",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "freeze",
+      "kind": "debuff"
+    },
+    {
+      "name": "Paralysis",
+      "stats": {
+        "moveSpeed": -1,
+        "attackSpeed": -1
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "paralyze",
+      "kind": "debuff"
+    },
+    {
+      "name": "Focus",
+      "stats": {
+        "critRate": 1
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "critUp",
+      "kind": "buff"
+    },
+    {
+      "name": "Haste",
+      "stats": {
+        "attackSpeed": 1,
+        "cooldownReduction": 0.5
+      },
+      "periodic": "none",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "refresh",
+      "maxStacks": 1,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "haste",
+      "kind": "buff"
+    },
+    {
+      "name": "Bleed",
+      "stats": {},
+      "periodic": "damage",
+      "tickSeconds": 1,
+      "control": "none",
+      "shield": false,
+      "stacking": "stack",
+      "maxStacks": 5,
+      "immunitySeconds": null,
+      "removable": true,
+      "id": "bleed",
+      "kind": "debuff"
+    }
+  ],
+  "species": [
+    {
+      "id": 1,
+      "name": "Flarepup",
+      "rarity": "Uncommon",
+      "elements": [
+        "fire"
+      ],
+      "stats": {
+        "BaseHP": 60,
+        "BaseMP": 40,
+        "BaseDamage": 12,
+        "BaseDefense": 6,
+        "BaseMoveSpeed": 5
+      },
+      "statsIncreasePerLevel": 0.08,
+      "maxLevel": 50,
+      "initialExp": 50,
+      "finalExp": 20000,
+      "calculationMethod": "Exponential",
+      "skills": [
+        {
+          "skillId": "tackle",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "ember",
+          "unlockLevel": 3
+        },
+        {
+          "skillId": "flame_burst",
+          "unlockLevel": 12
+        },
+        {
+          "skillId": "fury_swipes",
+          "unlockLevel": 5
+        },
+        {
+          "skillId": "ember_volley",
+          "unlockLevel": 7
+        },
+        {
+          "skillId": "flame_nova",
+          "unlockLevel": 12
+        },
+        {
+          "skillId": "focus",
+          "unlockLevel": 10
+        }
+      ],
+      "expYield": 25,
+      "goldYield": 0,
+      "evolutions": [
+        {
+          "toSpeciesId": 4,
+          "level": 16,
+          "itemId": null
+        }
+      ],
+      "downedChance": null,
+      "basicAttackId": null
+    },
+    {
+      "id": 2,
+      "name": "Aquatoad",
+      "rarity": "Uncommon",
+      "elements": [
+        "water"
+      ],
+      "stats": {
+        "BaseHP": 70,
+        "BaseMP": 40,
+        "BaseDamage": 10,
+        "BaseDefense": 8,
+        "BaseMoveSpeed": 4.5
+      },
+      "statsIncreasePerLevel": 0.08,
+      "maxLevel": 50,
+      "initialExp": 50,
+      "finalExp": 20000,
+      "calculationMethod": "Exponential",
+      "skills": [
+        {
+          "skillId": "tackle",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "bubble",
+          "unlockLevel": 3
+        },
+        {
+          "skillId": "heal_pulse",
+          "unlockLevel": 8
+        },
+        {
+          "skillId": "water_jet",
+          "unlockLevel": 6
+        },
+        {
+          "skillId": "rain_burst",
+          "unlockLevel": 12
+        },
+        {
+          "skillId": "cleansing_rain",
+          "unlockLevel": 15
+        }
+      ],
+      "expYield": 25,
+      "goldYield": 0,
+      "evolutions": [
+        {
+          "toSpeciesId": 5,
+          "level": 16,
+          "itemId": null
+        }
+      ],
+      "downedChance": null,
+      "basicAttackId": null
+    },
+    {
+      "id": 3,
+      "name": "Sproutling",
+      "rarity": "Uncommon",
+      "elements": [
+        "grass"
+      ],
+      "stats": {
+        "BaseHP": 65,
+        "BaseMP": 45,
+        "BaseDamage": 11,
+        "BaseDefense": 7,
+        "BaseMoveSpeed": 4.5
+      },
+      "statsIncreasePerLevel": 0.08,
+      "maxLevel": 50,
+      "initialExp": 50,
+      "finalExp": 20000,
+      "calculationMethod": "Exponential",
+      "skills": [
+        {
+          "skillId": "tackle",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "leaf",
+          "unlockLevel": 3
+        },
+        {
+          "skillId": "poison_sting",
+          "unlockLevel": 7
+        },
+        {
+          "skillId": "stun_spore",
+          "unlockLevel": 14
+        },
+        {
+          "skillId": "lullaby",
+          "unlockLevel": 8
+        },
+        {
+          "skillId": "fury_swipes",
+          "unlockLevel": 10
+        }
+      ],
+      "expYield": 25,
+      "goldYield": 0,
+      "evolutions": [
+        {
+          "toSpeciesId": 6,
+          "level": 16,
+          "itemId": null
+        }
+      ],
+      "downedChance": null,
+      "basicAttackId": null
+    },
+    {
+      "id": 10,
+      "name": "Mossbun",
+      "rarity": "Common",
+      "elements": [
+        "grass"
+      ],
+      "stats": {
+        "BaseHP": 40,
+        "BaseMP": 20,
+        "BaseDamage": 7,
+        "BaseDefense": 3,
+        "BaseMoveSpeed": 4
+      },
+      "statsIncreasePerLevel": 0.06,
+      "maxLevel": 40,
+      "initialExp": 40,
+      "finalExp": 15000,
+      "calculationMethod": "Quadratic",
+      "skills": [
+        {
+          "skillId": "tackle",
+          "unlockLevel": 1
+        }
+      ],
+      "expYield": 15,
+      "drops": [
+        {
+          "itemId": "potion",
+          "chance": 0.3,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "goldYield": 2,
+      "evolutions": [
+        {
+          "toSpeciesId": 12,
+          "level": 5,
+          "itemId": "leafstone"
+        }
+      ],
+      "downedChance": null,
+      "basicAttackId": null
+    },
+    {
+      "id": 11,
+      "name": "Emberwasp",
+      "rarity": "Rare",
+      "elements": [
+        "fire"
+      ],
+      "stats": {
+        "BaseHP": 45,
+        "BaseMP": 40,
+        "BaseDamage": 11,
+        "BaseDefense": 4,
+        "BaseMoveSpeed": 5.5
+      },
+      "statsIncreasePerLevel": 0.07,
+      "maxLevel": 40,
+      "initialExp": 40,
+      "finalExp": 15000,
+      "calculationMethod": "Quadratic",
+      "skills": [
+        {
+          "skillId": "ember",
+          "unlockLevel": 1
+        }
+      ],
+      "expYield": 30,
+      "drops": [
+        {
+          "itemId": "captureball",
+          "chance": 0.15,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "itemId": "stinger",
+          "chance": 0.6,
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "goldYield": 2,
+      "downedChance": null,
+      "basicAttackId": "spit"
+    },
+    {
+      "id": 4,
+      "name": "Infernhound",
+      "rarity": "Rare",
+      "elements": [
+        "fire"
+      ],
+      "stats": {
+        "BaseHP": 96,
+        "BaseMP": 64,
+        "BaseDamage": 19,
+        "BaseDefense": 10,
+        "BaseMoveSpeed": 5
+      },
+      "statsIncreasePerLevel": 0.08,
+      "maxLevel": 50,
+      "initialExp": 50,
+      "finalExp": 20000,
+      "calculationMethod": "Exponential",
+      "skills": [
+        {
+          "skillId": "tackle",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "ember",
+          "unlockLevel": 3
+        },
+        {
+          "skillId": "flame_burst",
+          "unlockLevel": 12
+        },
+        {
+          "skillId": "quake",
+          "unlockLevel": 18
+        },
+        {
+          "skillId": "war_cry",
+          "unlockLevel": 22
+        },
+        {
+          "skillId": "ember_volley",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "flame_nova",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "fury_swipes",
+          "unlockLevel": 1
+        }
+      ],
+      "expYield": 60,
+      "goldYield": 0,
+      "evolutions": [],
+      "downedChance": null,
+      "basicAttackId": null
+    },
+    {
+      "id": 5,
+      "name": "Tidalgator",
+      "rarity": "Rare",
+      "elements": [
+        "water"
+      ],
+      "stats": {
+        "BaseHP": 112,
+        "BaseMP": 64,
+        "BaseDamage": 16,
+        "BaseDefense": 13,
+        "BaseMoveSpeed": 4.5
+      },
+      "statsIncreasePerLevel": 0.08,
+      "maxLevel": 50,
+      "initialExp": 50,
+      "finalExp": 20000,
+      "calculationMethod": "Exponential",
+      "skills": [
+        {
+          "skillId": "tackle",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "bubble",
+          "unlockLevel": 3
+        },
+        {
+          "skillId": "heal_pulse",
+          "unlockLevel": 8
+        },
+        {
+          "skillId": "iron_guard",
+          "unlockLevel": 18
+        },
+        {
+          "skillId": "water_jet",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "rain_burst",
+          "unlockLevel": 1
+        }
+      ],
+      "expYield": 60,
+      "goldYield": 0,
+      "evolutions": [],
+      "downedChance": null,
+      "basicAttackId": null
+    },
+    {
+      "id": 6,
+      "name": "Thornoak",
+      "rarity": "Rare",
+      "elements": [
+        "grass"
+      ],
+      "stats": {
+        "BaseHP": 104,
+        "BaseMP": 72,
+        "BaseDamage": 18,
+        "BaseDefense": 11,
+        "BaseMoveSpeed": 4.5
+      },
+      "statsIncreasePerLevel": 0.08,
+      "maxLevel": 50,
+      "initialExp": 50,
+      "finalExp": 20000,
+      "calculationMethod": "Exponential",
+      "skills": [
+        {
+          "skillId": "tackle",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "leaf",
+          "unlockLevel": 3
+        },
+        {
+          "skillId": "poison_sting",
+          "unlockLevel": 7
+        },
+        {
+          "skillId": "stun_spore",
+          "unlockLevel": 16
+        },
+        {
+          "skillId": "lullaby",
+          "unlockLevel": 1
+        }
+      ],
+      "expYield": 60,
+      "goldYield": 0,
+      "evolutions": [],
+      "downedChance": null,
+      "basicAttackId": null
+    },
+    {
+      "id": 12,
+      "name": "Mossking",
+      "rarity": "Rare",
+      "elements": [
+        "grass"
+      ],
+      "stats": {
+        "BaseHP": 64,
+        "BaseMP": 32,
+        "BaseDamage": 11,
+        "BaseDefense": 5,
+        "BaseMoveSpeed": 4
+      },
+      "statsIncreasePerLevel": 0.06,
+      "maxLevel": 40,
+      "initialExp": 40,
+      "finalExp": 15000,
+      "calculationMethod": "Quadratic",
+      "skills": [
+        {
+          "skillId": "tackle",
+          "unlockLevel": 1
+        },
+        {
+          "skillId": "heal_pulse",
+          "unlockLevel": 10
+        },
+        {
+          "skillId": "iron_guard",
+          "unlockLevel": 15
+        },
+        {
+          "skillId": "lullaby",
+          "unlockLevel": 1
+        }
+      ],
+      "expYield": 60,
+      "drops": [
+        {
+          "itemId": "potion",
+          "chance": 0.3,
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "goldYield": 2,
+      "evolutions": [],
+      "dropTableIds": [
+        "common_wild"
+      ],
+      "downedChance": null,
+      "basicAttackId": null
+    }
+  ],
+  "items": [
+    {
+      "id": "captureball",
+      "name": "Capture Ball",
+      "maxStacks": 99,
+      "type": "Capture",
+      "captureRate": 1,
+      "price": 20
+    },
+    {
+      "id": "greatball",
+      "name": "Great Ball",
+      "maxStacks": 99,
+      "type": "Capture",
+      "captureRate": 1.5,
+      "price": 60
+    },
+    {
+      "id": "potion",
+      "name": "Potion",
+      "maxStacks": 99,
+      "type": "Heal",
+      "power": 30,
+      "price": 15
+    },
+    {
+      "id": "ether",
+      "name": "Ether",
+      "maxStacks": 99,
+      "type": "Mana",
+      "power": 20,
+      "price": 25
+    },
+    {
+      "id": "revive",
+      "name": "Revive",
+      "maxStacks": 20,
+      "type": "Revive",
+      "power": 0.5,
+      "price": 120
+    },
+    {
+      "id": "leafstone",
+      "name": "Leaf Stone",
+      "maxStacks": 10,
+      "type": "None",
+      "power": 0,
+      "captureRate": 1,
+      "price": 200,
+      "tradeable": true
+    },
+    {
+      "id": "stinger",
+      "name": "Wasp Stinger",
+      "maxStacks": 99,
+      "type": "None",
+      "power": 0,
+      "captureRate": 1,
+      "price": 6,
+      "tradeable": true
+    },
+    {
+      "id": "power_band",
+      "name": "Power Band",
+      "maxStacks": 1,
+      "type": "Held",
+      "power": 0,
+      "captureRate": 1,
+      "price": 1200,
+      "tradeable": true,
+      "held": {
+        "maxHp": 0,
+        "damage": 0.1,
+        "defense": 0,
+        "moveSpeed": 0,
+        "critRate": 0,
+        "cooldownReduction": 0,
+        "onHit": null,
+        "immune": []
+      }
+    },
+    {
+      "id": "iron_shell",
+      "name": "Iron Shell",
+      "maxStacks": 1,
+      "type": "Held",
+      "power": 0,
+      "captureRate": 1,
+      "price": 1200,
+      "tradeable": true,
+      "held": {
+        "maxHp": 0,
+        "damage": 0,
+        "defense": 0.15,
+        "moveSpeed": -0.05,
+        "critRate": 0,
+        "cooldownReduction": 0,
+        "onHit": null,
+        "immune": []
+      }
+    },
+    {
+      "id": "swift_feather",
+      "name": "Swift Feather",
+      "maxStacks": 1,
+      "type": "Held",
+      "power": 0,
+      "captureRate": 1,
+      "price": 1500,
+      "tradeable": true,
+      "held": {
+        "maxHp": 0,
+        "damage": 0,
+        "defense": 0,
+        "moveSpeed": 0.15,
+        "critRate": 0,
+        "cooldownReduction": 0.05,
+        "onHit": null,
+        "immune": []
+      }
+    },
+    {
+      "id": "poison_barb",
+      "name": "Poison Barb",
+      "maxStacks": 1,
+      "type": "Held",
+      "power": 0,
+      "captureRate": 1,
+      "price": 1800,
+      "tradeable": true,
+      "held": {
+        "maxHp": 0,
+        "damage": 0,
+        "defense": 0,
+        "moveSpeed": 0,
+        "critRate": 0,
+        "cooldownReduction": 0,
+        "onHit": {
+          "type": "poison",
+          "chance": 0.2,
+          "duration": 3,
+          "magnitude": 0.15,
+          "target": "target"
+        },
+        "immune": []
+      }
+    },
+    {
+      "id": "clear_charm",
+      "name": "Clear Charm",
+      "maxStacks": 1,
+      "type": "Held",
+      "power": 0,
+      "captureRate": 1,
+      "price": 2500,
+      "tradeable": true,
+      "held": {
+        "maxHp": 0,
+        "damage": 0,
+        "defense": 0,
+        "moveSpeed": 0,
+        "critRate": 0,
+        "cooldownReduction": 0,
+        "onHit": null,
+        "immune": [
+          "stun",
+          "slow"
+        ]
+      }
+    }
+  ],
+  "starterPets": [
+    {
+      "speciesId": 1,
+      "level": 5
+    },
+    {
+      "speciesId": 2,
+      "level": 5
+    },
+    {
+      "speciesId": 3,
+      "level": 5
+    }
+  ],
+  "starterItems": [
+    {
+      "itemId": "captureball",
+      "quantity": 10
+    },
+    {
+      "itemId": "potion",
+      "quantity": 5
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_first_steps",
+      "name": "First Steps",
+      "description": "The meadow is overrun with Mossbun. Defeat 3 of them.",
+      "giverId": "elder",
+      "turnInId": null,
+      "minLevel": 1,
+      "prerequisites": [],
+      "repeatable": false,
+      "objectives": [
+        {
+          "type": "defeat",
+          "speciesId": 10,
+          "itemId": null,
+          "npcId": null,
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "gold": 100,
+        "tamerExp": 80,
+        "items": [
+          {
+            "itemId": "captureball",
+            "quantity": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "q_new_friend",
+      "name": "A New Friend",
+      "description": "Capture any wild pet and show it to the Elder.",
+      "giverId": "elder",
+      "turnInId": null,
+      "minLevel": 1,
+      "prerequisites": [
+        "q_first_steps"
+      ],
+      "repeatable": false,
+      "objectives": [
+        {
+          "type": "capture",
+          "speciesId": null,
+          "itemId": null,
+          "npcId": null,
+          "count": 1
+        }
+      ],
+      "rewards": {
+        "gold": 50,
+        "tamerExp": 60,
+        "items": [
+          {
+            "itemId": "greatball",
+            "quantity": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "q_stingers",
+      "name": "Sharp Business",
+      "description": "Bring 3 Wasp Stingers to the Elder.",
+      "giverId": "elder",
+      "turnInId": null,
+      "minLevel": 1,
+      "prerequisites": [],
+      "repeatable": true,
+      "objectives": [
+        {
+          "type": "collect",
+          "speciesId": null,
+          "itemId": "stinger",
+          "npcId": null,
+          "count": 3
+        }
+      ],
+      "rewards": {
+        "gold": 60,
+        "tamerExp": 30,
+        "items": []
+      }
+    }
+  ],
+  "dropTables": [
+    {
+      "id": "common_wild",
+      "drops": [],
+      "rolls": 1,
+      "pool": [
+        {
+          "itemId": "",
+          "weight": 6,
+          "min": 1,
+          "max": 1,
+          "minLevel": 1,
+          "maxLevel": 9999
+        },
+        {
+          "itemId": "potion",
+          "weight": 3,
+          "min": 1,
+          "max": 2,
+          "minLevel": 1,
+          "maxLevel": 9999
+        },
+        {
+          "itemId": "captureball",
+          "weight": 1,
+          "min": 1,
+          "max": 1,
+          "minLevel": 1,
+          "maxLevel": 9999
+        }
+      ]
+    },
+    {
+      "id": "cave_treasure",
+      "drops": [
+        {
+          "itemId": "ether",
+          "chance": 0.15,
+          "min": 1,
+          "max": 1,
+          "minLevel": 1,
+          "maxLevel": 9999
+        }
+      ],
+      "rolls": 1,
+      "pool": [
+        {
+          "itemId": "",
+          "weight": 8,
+          "min": 1,
+          "max": 1,
+          "minLevel": 1,
+          "maxLevel": 9999
+        },
+        {
+          "itemId": "revive",
+          "weight": 1,
+          "min": 1,
+          "max": 1,
+          "minLevel": 8,
+          "maxLevel": 9999
+        },
+        {
+          "itemId": "greatball",
+          "weight": 2,
+          "min": 1,
+          "max": 2,
+          "minLevel": 1,
+          "maxLevel": 9999
+        }
+      ]
+    }
+  ],
+  "storeProducts": [
+    {
+      "id": "gold_pouch",
+      "name": "Pouch of Gold",
+      "type": "consumable",
+      "priceLabel": "$0.99",
+      "gold": 500,
+      "items": []
+    },
+    {
+      "id": "potion_pack",
+      "name": "Potion Pack",
+      "type": "consumable",
+      "googleId": "com.test.potions",
+      "appleId": "com.test.potions.ios",
+      "priceLabel": "$1.99",
+      "gold": 0,
+      "items": [{ "itemId": "potion", "quantity": 3 }]
+    },
+    {
+      "id": "starter_bundle",
+      "name": "Starter Bundle",
+      "type": "nonConsumable",
+      "priceLabel": "$2.99",
+      "gold": 1000,
+      "items": [
+        { "itemId": "potion", "quantity": 5 },
+        { "itemId": "captureball", "quantity": 5 }
+      ]
+    }
+  ]
+}

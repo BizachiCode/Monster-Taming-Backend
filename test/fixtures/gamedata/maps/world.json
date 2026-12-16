@@ -1,0 +1,162 @@
+{
+  "id": "world",
+  "name": "Starter Meadow",
+  "bounds": {
+    "minX": -500,
+    "minZ": -500,
+    "maxX": 500,
+    "maxZ": 500
+  },
+  "minY": -50,
+  "maxY": 300,
+  "defaultSpawn": "default",
+  "spawnPoints": [
+    {
+      "id": "default",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rot": 0
+    },
+    {
+      "id": "from_cave",
+      "x": 180,
+      "y": 0,
+      "z": 0,
+      "rot": 270
+    }
+  ],
+  "portals": [
+    {
+      "id": "to_cave",
+      "x": 190,
+      "y": 0,
+      "z": 0,
+      "radius": 3,
+      "targetMap": "cave",
+      "targetSpawn": "entrance"
+    }
+  ],
+  "healers": [
+    {
+      "id": "center",
+      "x": 5,
+      "y": 0,
+      "z": 5,
+      "radius": 4
+    }
+  ],
+  "safeZones": [
+    {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "radius": 15
+    }
+  ],
+  "spawnSpots": [
+    {
+      "id": "meadow_a",
+      "x": 40,
+      "y": 0,
+      "z": 0,
+      "radius": 10,
+      "maxAlive": 4,
+      "respawnSeconds": 15,
+      "activationRadius": 60,
+      "behavior": "Normal",
+      "roamRadius": 10,
+      "chaseRadius": 25,
+      "entries": [
+        {
+          "speciesId": 10,
+          "weight": 3,
+          "minLevel": 2,
+          "maxLevel": 4
+        },
+        {
+          "speciesId": 11,
+          "weight": 1,
+          "minLevel": 3,
+          "maxLevel": 5
+        }
+      ]
+    },
+    {
+      "id": "wasp_nest",
+      "x": -80,
+      "y": 0,
+      "z": 60,
+      "radius": 8,
+      "maxAlive": 3,
+      "respawnSeconds": 25,
+      "activationRadius": 60,
+      "behavior": "Aggressive",
+      "roamRadius": 8,
+      "chaseRadius": 20,
+      "entries": [
+        {
+          "speciesId": 11,
+          "weight": 1,
+          "minLevel": 4,
+          "maxLevel": 7
+        }
+      ]
+    }
+  ],
+  "walkable": null,
+  "shops": [
+    {
+      "id": "mart",
+      "x": -5,
+      "y": 0,
+      "z": 5,
+      "radius": 4,
+      "items": [
+        {
+          "itemId": "captureball",
+          "price": 0
+        },
+        {
+          "itemId": "greatball",
+          "price": 0
+        },
+        {
+          "itemId": "potion",
+          "price": 0
+        },
+        {
+          "itemId": "ether",
+          "price": 0
+        },
+        {
+          "itemId": "revive",
+          "price": 0
+        },
+        {
+          "itemId": "power_band",
+          "price": 0
+        },
+        {
+          "itemId": "iron_shell",
+          "price": 0
+        },
+        {
+          "itemId": "clear_charm",
+          "price": 0
+        }
+      ],
+      "buys": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "elder",
+      "name": "Village Elder",
+      "x": 8,
+      "y": 0,
+      "z": -5,
+      "radius": 4
+    }
+  ]
+}

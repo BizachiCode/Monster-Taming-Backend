@@ -1,0 +1,10 @@
+build
+node_modules
+localdb
+package-lock.json
+*.md
+data/**/*.json
+test/fixtures/**/*.json
+test/parity.fixture.json
+test/module-defaults/*.json
+admin-assets/**/*.json

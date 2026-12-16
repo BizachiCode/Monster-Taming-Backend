@@ -1,0 +1,22 @@
+{
+  "seasonId": "s1",
+  "name": "Season 1",
+  "startsAt": "",
+  "endsAt": "",
+  "xpPerLevel": 1000,
+  "levels": [],
+  "premiumItemId": "",
+  "xpSources": {
+    "defeat": 10,
+    "capture": 50,
+    "missionPoint": 10,
+    "questComplete": 100,
+    "dailyClaim": 50
+  },
+  "claimOnEnd": true,
+  "endMail": {
+    "from": "Season Pass",
+    "subject": "Season rewards",
+    "body": "The season is over. Here are the rewards you had not claimed yet."
+  }
+}

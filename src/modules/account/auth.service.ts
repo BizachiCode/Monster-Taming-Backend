@@ -1,0 +1,190 @@
+import { env } from "../../config/env.js";
+import type { Account } from "../../infrastructure/database/entities/Account.js";
+import { AppError } from "../../shared/errors/app-error.js";
+import { logger } from "../../shared/logging/logger.js";
+import { OnlineRegistry } from "../presence/online-registry.js";
+import { AccountRepository } from "./account.repository.js";
+import { checkPassword, hashPassword } from "./passwords.js";
+import { Revocation } from "./revocation.js";
+import { SessionRepository } from "./session.repository.js";
+import { hashToken, newRefreshToken, signAccessToken } from "./tokens.js";
+
+export interface AuthResult {
+  token: string;
+  refreshToken: string;
+  accountId: number;
+  isGuest: boolean;
+  email: string | null;
+  emailVerified: boolean;
+  /** True when this login cancelled a pending account deletion. */
+  deletionCancelled?: boolean;
+}
+
+/** Where a login comes from (session list). */
+export interface ClientMeta {
+  userAgent?: string | null;
+  ip?: string | null;
+}
+
+const EMAIL_PATTERN = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/;
+const DEVICE_ID_PATTERN = /^[A-Za-z0-9_-]{32,64}$/;
+const DAY_MS = 86_400_000;
+/** A retry right after a rotation (lost response, double send) is refused without ending the sessions. */
+const REUSE_GRACE_MS = 10_000;
+
+const invalidRefreshToken = () => new AppError("INVALID_REFRESH_TOKEN", 401);
+
+export function validateCredentials(email: unknown, password: unknown) {
+  if (typeof email !== "string" || !EMAIL_PATTERN.test(email.trim())) throw new AppError("INVALID_EMAIL");
+  if (typeof password !== "string" || password.length < 8 || password.length > 72) {
+    throw new AppError("INVALID_PASSWORD");
+  }
+  return { email: email.trim().toLowerCase(), password };
+}
+
+function assertNotBanned(account: Account) {
+  if (!account.isBannedNow()) return;
+  throw new AppError("ACCOUNT_BANNED", 403, {
+    banReason: account.banReason ?? "",
+    bannedUntilIso: account.bannedUntil ? account.bannedUntil.toISOString() : "",
+  });
+}
+
+/** Opens a session: a new refresh token row and an access token naming it. */
+export async function issue(
+  account: Account,
+  meta: ClientMeta = {},
+  sessionStartedAt = new Date(),
+): Promise<AuthResult> {
+  const { token: refreshToken, hash } = newRefreshToken();
+  const sessionId = await SessionRepository.insert({
+    accountId: account.id,
+    tokenHash: hash,
+    tokenVersion: account.tokenVersion,
+    expiresAt: new Date(Date.now() + env.JWT_REFRESH_TTL_DAYS * DAY_MS),
+    userAgent: meta.userAgent ? meta.userAgent.slice(0, 120) : null,
+    ip: meta.ip ? meta.ip.slice(0, 64) : null,
+    sessionStartedAt,
+  });
+  const isGuest = !account.email;
+  return {
+    token: signAccessToken({ sub: account.id, ver: account.tokenVersion, guest: isGuest, sid: sessionId }),
+    refreshToken,
+    accountId: account.id,
+    isGuest,
+    email: account.email,
+    emailVerified: !!account.emailVerifiedAt,
+  };
+}
+
+/** Logging in during the deletion grace period keeps the account. */
+async function cancelDeletion(account: Account) {
+  if (!account.deleteAfter) return false;
+  account.deleteAfter = null;
+  await AccountRepository.update(account.id, { deleteAfter: null });
+  return true;
+}
+
+async function signIn(account: Account, meta: ClientMeta) {
+  const cancelled = await cancelDeletion(account);
+  const result = await issue(account, meta);
+  return cancelled ? { ...result, deletionCancelled: true } : result;
+}
+
+/** Revokes every refresh token and invalidates every access token of the account. */
+export async function revokeAll(accountId: number, reason = "SESSION_REVOKED") {
+  await SessionRepository.revokeAllOf(accountId);
+  const tokenVersion = await AccountRepository.bumpTokenVersion(accountId);
+  if (tokenVersion !== null) await Revocation.tokenVersionChanged(accountId, tokenVersion);
+  await OnlineRegistry.kick(accountId, reason);
+}
+
+export const AuthService = {
+  async register(emailRaw: unknown, passwordRaw: unknown, meta: ClientMeta = {}): Promise<AuthResult> {
+    const { email, password } = validateCredentials(emailRaw, passwordRaw);
+    if (await AccountRepository.emailTaken(email)) throw new AppError("EMAIL_TAKEN", 409);
+    const account = await AccountRepository.create({
+      email,
+      passwordHash: await hashPassword(password),
+      guestKeyHash: null,
+    });
+    return issue(account, meta);
+  },
+
+  async login(emailRaw: unknown, passwordRaw: unknown, meta: ClientMeta = {}): Promise<AuthResult> {
+    const { email, password } = validateCredentials(emailRaw, passwordRaw);
+    const account = await AccountRepository.findByEmail(email);
+    // Same error for unknown email and bad password (no account enumeration).
+    if (!account || !(await checkPassword(password, account.passwordHash))) {
+      throw new AppError("INVALID_CREDENTIALS", 401);
+    }
+    assertNotBanned(account);
+    return signIn(account, meta);
+  },
+
+  /**
+   * The guest key is a random secret generated by the client on first launch (it
+   * is the guest's only credential). Only its hash is stored.
+   */
+  async guest(deviceIdRaw: unknown, meta: ClientMeta = {}): Promise<AuthResult> {
+    if (typeof deviceIdRaw !== "string" || !DEVICE_ID_PATTERN.test(deviceIdRaw)) {
+      throw new AppError("INVALID_DEVICE_ID");
+    }
+    const guestKeyHash = hashToken(deviceIdRaw);
+    const account =
+      (await AccountRepository.findByGuestKey(guestKeyHash)) ??
+      (await AccountRepository.create({ email: null, passwordHash: null, guestKeyHash }));
+    assertNotBanned(account);
+    return signIn(account, meta);
+  },
+
+  async refresh(tokenRaw: unknown, meta: ClientMeta = {}): Promise<AuthResult> {
+    if (typeof tokenRaw !== "string" || tokenRaw.length < 20 || tokenRaw.length > 200) throw invalidRefreshToken();
+    const session = await SessionRepository.findByHash(hashToken(tokenRaw));
+    if (!session) throw invalidRefreshToken();
+    if (session.rotated) {
+      if (session.revokedAt && Date.now() - session.revokedAt.getTime() < REUSE_GRACE_MS) throw invalidRefreshToken();
+      // Later reuse of a rotated token: someone holds a copy. End every session of the account.
+      await revokeAll(session.accountId);
+      logger.warn(`refresh token reuse for account ${session.accountId}: all sessions revoked`);
+      throw invalidRefreshToken();
+    }
+    if (session.revokedAt || session.expiresAt <= new Date()) throw invalidRefreshToken();
+    const account = await AccountRepository.findById(session.accountId);
+    if (!account || account.tokenVersion !== session.tokenVersion) throw invalidRefreshToken();
+    assertNotBanned(account);
+    // Rotation: a refresh token is single use.
+    if (!(await SessionRepository.rotate(session.id))) throw invalidRefreshToken();
+    const origin = { userAgent: meta.userAgent ?? session.userAgent, ip: meta.ip ?? session.ip };
+    return issue(account, origin, session.sessionStartedAt ?? session.createdAt);
+  },
+
+  async linkEmail(accountId: number, emailRaw: unknown, passwordRaw: unknown, meta: ClientMeta = {}) {
+    const { email, password } = validateCredentials(emailRaw, passwordRaw);
+    const account = await AccountRepository.findById(accountId);
+    if (!account) throw new AppError("NO_ACCOUNT", 404);
+    if (account.email) throw new AppError("ALREADY_LINKED", 409);
+    if (await AccountRepository.emailTaken(email)) throw new AppError("EMAIL_TAKEN", 409);
+    account.email = email;
+    account.passwordHash = await hashPassword(password);
+    account.guestKeyHash = null;
+    account.emailVerifiedAt = null;
+    account.tokenVersion++;
+    await AccountRepository.save(account);
+    await Revocation.tokenVersionChanged(account.id, account.tokenVersion);
+    return issue(account, meta);
+  },
+
+  async logout(tokenRaw: unknown) {
+    if (typeof tokenRaw !== "string") return;
+    await SessionRepository.revokeByHash(hashToken(tokenRaw));
+  },
+
+  /** Used by the world room: the account must still exist, match the token version and not be banned. */
+  async loadForSession(accountId: number, tokenVersion: number): Promise<Account> {
+    const account = await AccountRepository.findById(accountId);
+    if (!account || account.tokenVersion !== tokenVersion) throw new AppError("INVALID_TOKEN", 401);
+    assertNotBanned(account);
+    return account;
+  },
+};

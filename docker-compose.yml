@@ -1,0 +1,58 @@
+# One process:         docker compose up -d --build
+# Cluster (2 + Redis): docker compose --profile cluster up -d --build
+#   Both servers share Redis: presence (one session per account, pub/sub for
+#   chat, kicks, guild changes), the matchmaker, rate limit counters, revoked
+#   sessions and short caches. Put a load balancer in front of 2567 / 2568.
+# Secrets come from .env (JWT_SECRET, ADMIN_API_KEY); set MYSQL_PASSWORD and
+# MYSQL_ROOT_PASSWORD there too for anything but a local trial.
+services:
+  db:
+    image: mysql:8.4
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MYSQL_DATABASE: monster_taming
+      MYSQL_USER: monster_taming
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-monster_taming}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-monster_taming_root}
+    # Only the servers reach the database (compose network). To open it to this machine: ports: ["127.0.0.1:3306:3306"]
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    # Only ephemeral data lives here (presence, counters, caches): no persistence needed.
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    profiles: ["cluster"]
+  server:
+    build: .
+    env_file: .env
+    environment: &server-environment
+      NODE_ENV: production
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: monster_taming
+      DB_PASSWORD: ${MYSQL_PASSWORD:-monster_taming}
+      DB_NAME: monster_taming
+      REDIS_URL: ${REDIS_URL:-}
+      PUBLIC_ADDRESS: ${PUBLIC_ADDRESS:-}
+    ports: ["2567:2567"]
+    depends_on:
+      db: { condition: service_healthy }
+  server2:
+    build: .
+    env_file: .env
+    profiles: ["cluster"]
+    environment:
+      <<: *server-environment
+      REDIS_URL: redis://redis:6379
+      PUBLIC_ADDRESS: localhost:2568
+      PROCESS_ID: server2
+    ports: ["2568:2567"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+volumes:
+  dbdata:

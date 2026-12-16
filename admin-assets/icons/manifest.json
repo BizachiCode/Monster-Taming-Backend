@@ -1,0 +1,321 @@
+{
+  "generatedAt": "2026-12-16T06:48:35.4511390Z",
+  "categories": {
+    "item": {
+      "orb_basic": {
+        "file": "item/orb_basic.png",
+        "rarity": "Common"
+      },
+      "orb_great": {
+        "file": "item/orb_great.png",
+        "rarity": "Uncommon"
+      },
+      "orb_ultra": {
+        "file": "item/orb_ultra.png",
+        "rarity": "Rare"
+      },
+      "orb_master": {
+        "file": "item/orb_master.png",
+        "rarity": "Legendary"
+      },
+      "potion": {
+        "file": "item/potion.png",
+        "rarity": "Common"
+      },
+      "potion_super": {
+        "file": "item/potion_super.png",
+        "rarity": "Uncommon"
+      },
+      "potion_max": {
+        "file": "item/potion_max.png",
+        "rarity": "Rare"
+      },
+      "ether": {
+        "file": "item/ether.png",
+        "rarity": "Uncommon"
+      },
+      "ether_max": {
+        "file": "item/ether_max.png",
+        "rarity": "Rare"
+      },
+      "revive": {
+        "file": "item/revive.png",
+        "rarity": "Rare"
+      },
+      "revive_max": {
+        "file": "item/revive_max.png",
+        "rarity": "Epic"
+      },
+      "held_power_band": {
+        "file": "item/held_power_band.png",
+        "rarity": "Uncommon"
+      },
+      "held_iron_shell": {
+        "file": "item/held_iron_shell.png",
+        "rarity": "Uncommon"
+      },
+      "held_swift_feather": {
+        "file": "item/held_swift_feather.png",
+        "rarity": "Uncommon"
+      },
+      "held_vital_charm": {
+        "file": "item/held_vital_charm.png",
+        "rarity": "Uncommon"
+      },
+      "held_focus_lens": {
+        "file": "item/held_focus_lens.png",
+        "rarity": "Rare"
+      },
+      "held_quick_claw": {
+        "file": "item/held_quick_claw.png",
+        "rarity": "Rare"
+      },
+      "held_poison_barb": {
+        "file": "item/held_poison_barb.png",
+        "rarity": "Rare"
+      },
+      "held_clear_charm": {
+        "file": "item/held_clear_charm.png",
+        "rarity": "Epic"
+      },
+      "stone_fire": {
+        "file": "item/stone_fire.png",
+        "rarity": "Rare"
+      },
+      "stone_water": {
+        "file": "item/stone_water.png",
+        "rarity": "Rare"
+      },
+      "stone_earth": {
+        "file": "item/stone_earth.png",
+        "rarity": "Rare"
+      },
+      "stone_light": {
+        "file": "item/stone_light.png",
+        "rarity": "Rare"
+      },
+      "stone_dark": {
+        "file": "item/stone_dark.png",
+        "rarity": "Rare"
+      },
+      "egg_common": {
+        "file": "item/egg_common.png",
+        "rarity": "Uncommon"
+      },
+      "egg_rare": {
+        "file": "item/egg_rare.png",
+        "rarity": "Rare"
+      },
+      "egg_mystic": {
+        "file": "item/egg_mystic.png",
+        "rarity": "Epic"
+      },
+      "season_ticket": {
+        "file": "item/season_ticket.png",
+        "rarity": "Epic"
+      }
+    },
+    "monster": {
+      "1": {
+        "file": "monster/1.png",
+        "rarity": "Common"
+      },
+      "2": {
+        "file": "monster/2.png",
+        "rarity": "Uncommon"
+      },
+      "3": {
+        "file": "monster/3.png",
+        "rarity": "Common"
+      },
+      "4": {
+        "file": "monster/4.png",
+        "rarity": "Uncommon"
+      },
+      "5": {
+        "file": "monster/5.png",
+        "rarity": "Common"
+      },
+      "6": {
+        "file": "monster/6.png",
+        "rarity": "Uncommon"
+      },
+      "7": {
+        "file": "monster/7.png",
+        "rarity": "Common"
+      },
+      "8": {
+        "file": "monster/8.png",
+        "rarity": "Uncommon"
+      },
+      "9": {
+        "file": "monster/9.png",
+        "rarity": "Uncommon"
+      },
+      "10": {
+        "file": "monster/10.png",
+        "rarity": "Common"
+      },
+      "11": {
+        "file": "monster/11.png",
+        "rarity": "Common"
+      },
+      "12": {
+        "file": "monster/12.png",
+        "rarity": "Uncommon"
+      },
+      "13": {
+        "file": "monster/13.png",
+        "rarity": "Common"
+      },
+      "14": {
+        "file": "monster/14.png",
+        "rarity": "Common"
+      },
+      "15": {
+        "file": "monster/15.png",
+        "rarity": "Uncommon"
+      },
+      "16": {
+        "file": "monster/16.png",
+        "rarity": "Rare"
+      },
+      "17": {
+        "file": "monster/17.png",
+        "rarity": "Common"
+      },
+      "18": {
+        "file": "monster/18.png",
+        "rarity": "Common"
+      },
+      "19": {
+        "file": "monster/19.png",
+        "rarity": "Uncommon"
+      },
+      "20": {
+        "file": "monster/20.png",
+        "rarity": "Rare"
+      },
+      "21": {
+        "file": "monster/21.png",
+        "rarity": "Common"
+      },
+      "22": {
+        "file": "monster/22.png",
+        "rarity": "Uncommon"
+      },
+      "23": {
+        "file": "monster/23.png",
+        "rarity": "Common"
+      },
+      "24": {
+        "file": "monster/24.png",
+        "rarity": "Uncommon"
+      },
+      "25": {
+        "file": "monster/25.png",
+        "rarity": "Rare"
+      },
+      "26": {
+        "file": "monster/26.png",
+        "rarity": "Common"
+      },
+      "27": {
+        "file": "monster/27.png",
+        "rarity": "Uncommon"
+      },
+      "28": {
+        "file": "monster/28.png",
+        "rarity": "Common"
+      },
+      "29": {
+        "file": "monster/29.png",
+        "rarity": "Uncommon"
+      },
+      "30": {
+        "file": "monster/30.png",
+        "rarity": "Common"
+      },
+      "31": {
+        "file": "monster/31.png",
+        "rarity": "Uncommon"
+      },
+      "32": {
+        "file": "monster/32.png",
+        "rarity": "Common"
+      },
+      "33": {
+        "file": "monster/33.png",
+        "rarity": "Common"
+      },
+      "34": {
+        "file": "monster/34.png",
+        "rarity": "Common"
+      },
+      "35": {
+        "file": "monster/35.png",
+        "rarity": "Uncommon"
+      },
+      "36": {
+        "file": "monster/36.png",
+        "rarity": "Rare"
+      },
+      "37": {
+        "file": "monster/37.png",
+        "rarity": "Common"
+      },
+      "38": {
+        "file": "monster/38.png",
+        "rarity": "Uncommon"
+      },
+      "39": {
+        "file": "monster/39.png",
+        "rarity": "Common"
+      },
+      "40": {
+        "file": "monster/40.png",
+        "rarity": "Uncommon"
+      },
+      "41": {
+        "file": "monster/41.png",
+        "rarity": "Rare"
+      },
+      "42": {
+        "file": "monster/42.png",
+        "rarity": "Common"
+      },
+      "43": {
+        "file": "monster/43.png",
+        "rarity": "Uncommon"
+      },
+      "44": {
+        "file": "monster/44.png",
+        "rarity": "Common"
+      },
+      "45": {
+        "file": "monster/45.png",
+        "rarity": "Common"
+      },
+      "46": {
+        "file": "monster/46.png",
+        "rarity": "Common"
+      },
+      "47": {
+        "file": "monster/47.png",
+        "rarity": "Uncommon"
+      },
+      "48": {
+        "file": "monster/48.png",
+        "rarity": "Uncommon"
+      },
+      "49": {
+        "file": "monster/49.png",
+        "rarity": "Uncommon"
+      },
+      "50": {
+        "file": "monster/50.png",
+        "rarity": "Rare"
+      }
+    }
+  }
+}

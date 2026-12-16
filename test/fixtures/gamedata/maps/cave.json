@@ -1,0 +1,52 @@
+{
+  "id": "cave",
+  "name": "Ember Cave",
+  "bounds": {
+    "minX": -100,
+    "minZ": -100,
+    "maxX": 100,
+    "maxZ": 100
+  },
+  "defaultSpawn": "entrance",
+  "spawnPoints": [
+    {
+      "id": "entrance",
+      "x": 0,
+      "y": 0,
+      "z": -90,
+      "rot": 0
+    }
+  ],
+  "portals": [
+    {
+      "id": "to_world",
+      "x": 0,
+      "y": 0,
+      "z": -96,
+      "radius": 3,
+      "targetMap": "world",
+      "targetSpawn": "from_cave"
+    }
+  ],
+  "spawnSpots": [
+    {
+      "id": "cave_wasps",
+      "x": 0,
+      "y": 0,
+      "z": 20,
+      "radius": 12,
+      "maxAlive": 5,
+      "respawnSeconds": 20,
+      "behavior": "Aggressive",
+      "entries": [
+        {
+          "speciesId": 11,
+          "weight": 1,
+          "minLevel": 6,
+          "maxLevel": 10
+        }
+      ],
+      "dropTableId": "cave_treasure"
+    }
+  ]
+}
